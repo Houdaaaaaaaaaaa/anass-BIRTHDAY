@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Anass 💙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    background: linear-gradient(160deg, #fdf6ff 0%, #f0f6ff 40%, #fdf0f8 100%);
+    min-height: 100vh;
+    color: #3a3250;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  /* ── PAGES ── */
+  .page {
+    display: none;
+    min-height: 100vh;
+    padding: 60px 24px 80px;
+    animation: fadeIn 0.8s ease;
+    position: relative;
+    z-index: 1;
+  }
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── TYPOGRAPHY ── */
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 500;
+    color: #4a3a6e;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+    color: #9b8fb0;
+    letter-spacing: 0.03em;
+    margin-bottom: 32px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    color: #c0b0d8;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  /* ── ENVELOPE ── */
+  #envelope-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 55vh;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .env-scene {
+    position: relative;
+    width: 260px;
+    height: 185px;
+    margin: 0 auto 20px;
+    filter: drop-shadow(0 14px 36px rgba(120, 90, 160, 0.2));
+    transition: transform 0.2s ease;
+  }
+  .env-scene:hover { transform: scale(1.03); }
+
+  /* envelope body */
+  .env-body {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 260px; height: 160px;
+    background: linear-gradient(160deg, #f8f0ff 0%, #ede4fa 100%);
+    border-radius: 6px 6px 12px 12px;
+    border: 1.5px solid #d4c4f0;
+  }
+
+  /* bottom-left triangle */
+  .env-left {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 0;
+    border-bottom: 160px solid #d8ccf0;
+    border-right: 130px solid transparent;
+    z-index: 2;
+  }
+
+  /* bottom-right triangle */
+  .env-right {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 0; height: 0;
+    border-bottom: 160px solid #cfc3eb;
+    border-left: 130px solid transparent;
+    z-index: 2;
+  }
+
+  /* back flap (static) */
+  .env-flap-back {
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-bottom: 88px solid #ede4fa;
+    z-index: 1;
+  }
+
+  /* front flap (animated) */
+  .env-flap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 88px solid #e0d4f8;
+    transform-origin: top center;
+    transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 3;
+  }
+
+  /* wax seal */
+  .env-seal {
+    position: absolute;
+    bottom: 54px; left: 50%;
+    transform: translateX(-50%);
+    width: 38px; height: 38px;
+    background: radial-gradient(circle at 35% 35%, #d4b0f0, #a060d8);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    z-index: 5;
+    box-shadow: 0 2px 10px rgba(150, 90, 210, 0.45);
+    transition: opacity 0.35s ease;
+  }
+
+  /* letter card inside */
+  .env-letter {
+    position: absolute;
+    bottom: 18px; left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    background: white;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    color: #8a72b8;
+    opacity: 0;
+    transition: opacity 0.5s ease 0.55s, bottom 0.5s ease 0.55s, transform 0.5s ease 0.55s;
+    z-index: 4;
+    border: 1px solid #e8dff8;
+    box-shadow: 0 4px 18px rgba(120, 90, 160, 0.12);
+    text-align: center;
+    pointer-events: none;
+  }
+
+  /* OPEN state */
+  .env-scene.open .env-flap          { transform: rotateX(180deg); }
+  .env-scene.open .env-seal          { opacity: 0; }
+  .env-scene.open .env-letter        { opacity: 1; bottom: 68px; transform: translateX(-50%) translateY(-28px); }
+
+  .env-hint {
+    font-size: 0.78rem;
+    color: #c5b5da;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 6px;
+    animation: blink 2.8s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+  #enterBtn {
+    display: none;
+    margin: 22px auto 0;
+    background: linear-gradient(135deg, #bfa0e8, #9d7ad6);
+    color: white;
+    border: none;
+    padding: 14px 38px;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+    font-size: 0.9rem;
+    letter-spacing: 0.07em;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(160, 120, 210, 0.32);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  #enterBtn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(160, 120, 210, 0.42); }
+
+  /* ── CARDS ── */
+  .card {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(200, 182, 232, 0.42);
+    border-radius: 18px;
+    padding: 16px 22px;
+    margin: 13px auto;
+    width: 90%;
+    max-width: 480px;
+    font-size: 0.93rem;
+    line-height: 1.65;
+    color: #5a4a7a;
+    text-align: left;
+    box-shadow: 0 4px 22px rgba(160, 130, 210, 0.08);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(160, 130, 210, 0.16); }
+
+  /* ── GALLERY ── */
+  .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 28px auto;
+    max-width: 520px;
+  }
+
+  .gallery-frame {
+    width: 148px; height: 148px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1.5px dashed rgba(190, 165, 228, 0.65);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 6px 22px rgba(160, 120, 210, 0.1);
+    position: relative;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .gallery-frame:hover {
+    border-color: rgba(170, 130, 215, 0.9);
+    box-shadow: 0 8px 28px rgba(160, 120, 210, 0.2);
+  }
+
+  .gallery-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 18px;
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .gallery-frame input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 3;
+    width: 100%; height: 100%;
+  }
+
+  .gallery-placeholder {
+    font-size: 0.75rem;
+    color: #c0b0d8;
+    text-align: center;
+    padding: 12px;
+    pointer-events: none;
+    line-height: 1.5;
+    z-index: 2;
+  }
+  .gallery-placeholder .ph-icon { display: block; font-size: 1.8rem; margin-bottom: 6px; opacity: 0.45; }
+
+  /* ── LETTER BOXES ── */
+  .letter-box {
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(200, 178, 232, 0.44);
+    border-radius: 22px;
+    padding: 22px 26px;
+    margin: 14px auto;
+    width: 88%;
+    max-width: 440px;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: #6a56a0;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 20px rgba(160, 120, 210, 0.08);
+    transition: all 0.25s ease;
+  }
+  .letter-box:hover {
+    transform: translateY(-3px) scale(1.015);
+    box-shadow: 0 12px 32px rgba(160, 120, 210, 0.22);
+    border-color: rgba(178, 148, 222, 0.72);
+    background: rgba(255, 255, 255, 0.88);
+  }
+
+  /* ── LETTER CONTENT ── */
+  .letter-content {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(200, 178, 230, 0.38);
+    border-radius: 26px;
+    width: 90%;
+    max-width: 520px;
+    margin: 26px auto;
+    padding: 32px 30px;
+    text-align: left;
+    line-height: 1.95;
+    font-size: 0.92rem;
+    color: #5a4a7a;
+    box-shadow: 0 8px 34px rgba(160, 120, 210, 0.1);
+  }
+  .letter-content p { margin-bottom: 18px; }
+  .letter-content p:last-child { margin-bottom: 0; }
+
+  /* ── QUOTE & MUSIC ── */
+  .quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #8a72b8;
+    margin: 28px auto;
+    max-width: 380px;
+    line-height: 1.75;
+  }
+
+  .music-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #bfa0e8, #9d7ad6);
+    color: white;
+    padding: 15px 34px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    box-shadow: 0 6px 24px rgba(160, 120, 210, 0.32);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 12px;
+  }
+  .music-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(160, 120, 210, 0.42); }
+
+  /* ── BUTTONS ── */
+  button {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(188, 162, 225, 0.55);
+    padding: 13px 30px;
+    border-radius: 50px;
+    color: #7a60b0;
+    margin-top: 26px;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+    font-size: 0.88rem;
+    letter-spacing: 0.05em;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 18px rgba(160, 120, 210, 0.08);
+  }
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(160, 120, 210, 0.22);
+    border-color: rgba(178, 148, 222, 0.8);
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  /* ── ENDING NOTE ── */
+  .ending-note {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: #a090c0;
+    max-width: 340px;
+    margin: 10px auto 36px;
+    line-height: 1.85;
+  }
+
+  /* ── FLOATING HEARTS (background) ── */
+  .hearts-wrapper {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .fheart {
+    position: absolute;
+    bottom: -40px;
+    animation: floatHeart linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatHeart {
+    0%   { transform: translateY(0) rotate(-8deg); opacity: 0; }
+    8%   { opacity: 0.35; }
+    88%  { opacity: 0.12; }
+    100% { transform: translateY(-110vh) rotate(18deg); opacity: 0; }
+  }
+
+  /* ── SOFT BG BLOBS ── */
+  .blobs-wrapper {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    animation: driftBlob ease-in-out infinite alternate;
+    opacity: 0.22;
+  }
+  @keyframes driftBlob {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(20px, -30px) scale(1.08); }
+  }
+</style>
+</head>
+<body>
+
+<!-- background layers -->
+<div class="blobs-wrapper" id="blobs"></div>
+<div class="hearts-wrapper" id="hearts"></div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 1 — Envelope
+════════════════════════════════════════ -->
+<div class="page active" id="page1">
+  <p class="eyebrow" style="margin-top:32px;">a little something for you</p>
+  <h1>Happy Birthday, Anass 💙</h1>
+  <p class="subtitle">For the boy who somehow became my favourite person... yes, you, BUSSI BUSSI.</p>
+
+  <div id="envelope-wrapper">
+    <div class="env-scene" id="envScene" onclick="openEnvelope()">
+      <div class="env-body"></div>
+      <div class="env-flap-back"></div>
+      <div class="env-left"></div>
+      <div class="env-right"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">💙</div>
+      <div class="env-letter">For my Butamuss 💙</div>
+    </div>
+    <p class="env-hint" id="envHint">click to open</p>
+    <button id="enterBtn" onclick="nextPage(2)">Enter our little world 💙</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 2 — Facts about Anass
+════════════════════════════════════════ -->
+<div class="page" id="page2">
+  <h1>Important facts about Anass 💙</h1>
+  <p class="subtitle">Documented, certified, and absolutely true.</p>
+
+  <div class="card">1 — He's the biggest Bussi Bussi in the world 💙</div>
+  <div class="card">2 — Certified professional at being annoying but somehow still my favourite person 😌</div>
+  <div class="card">3 — Can be stubborn like it's his full-time job 😭</div>
+  <div class="card">4 — He may not always say it, but he feels deeply 💭</div>
+  <div class="card">5 — The sweetest, most loving, and caring person ever 💖</div>
+  <div class="card">6 — Stole my heart and now refuses to give it back 💌</div>
+
+  <br>
+  <button onclick="nextPage(3)">Continue...</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 3 — Gallery
+════════════════════════════════════════ -->
+<div class="page" id="page3">
+  <h1>Our little memories 📸</h1>
+  <p class="subtitle">Click any frame to add your own photo 💙</p>
+
+  <div class="gallery">
+    <div class="gallery-frame" id="frame1">
+      <div class="gallery-placeholder"><span class="ph-icon">🖼️</span>tap to add</div>
+      <input type="file" accept="image/*" onchange="loadImg(this,'frame1',1)">
+      <img id="img1" alt="memory 1">
+    </div>
+    <div class="gallery-frame" id="frame2">
+      <div class="gallery-placeholder"><span class="ph-icon">🖼️</span>tap to add</div>
+      <input type="file" accept="image/*" onchange="loadImg(this,'frame2',2)">
+      <img id="img2" alt="memory 2">
+    </div>
+    <div class="gallery-frame" id="frame3">
+      <div class="gallery-placeholder"><span class="ph-icon">🖼️</span>tap to add</div>
+      <input type="file" accept="image/*" onchange="loadImg(this,'frame3',3)">
+      <img id="img3" alt="memory 3">
+    </div>
+  </div>
+
+  <button onclick="nextPage(4)">Butamuss, click here</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 4 — Our Song
+════════════════════════════════════════ -->
+<div class="page" id="page4">
+  <h1>Our Song 🎵</h1>
+  <p class="quote">Every time this song plays...<br>it feels like you 💙</p>
+  <a class="music-btn" href="https://www.youtube.com/watch?v=yFTvbcNhEgc" target="_blank" rel="noopener">
+    ▶ Play our song 💙
+  </a>
+  <br>
+  <button onclick="nextPage(5)">Last one, I promise</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 5 — Secret Letters menu
+════════════════════════════════════════ -->
+<div class="page" id="page5">
+  <h1>Secret Letters 💌</h1>
+  <p class="subtitle">Only open the one you need right now.</p>
+
+  <div class="letter-box" onclick="nextPage(6)">📩 Open when you miss me</div>
+  <div class="letter-box" onclick="nextPage(7)">📩 Open when you need motivation</div>
+  <div class="letter-box" onclick="nextPage(8)">📩 Open when you're sad</div>
+
+  <br>
+  <button onclick="nextPage(9)" style="margin-top:36px;opacity:0.5;font-size:0.78rem;padding:10px 22px;">
+    To the ending ✦
+  </button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 6 — Open when you miss me
+════════════════════════════════════════ -->
+<div class="page" id="page6">
+  <h1>📩 Open when you miss me</h1>
+  <div class="letter-content">
+    <p>Firstly… if you miss me, just come see me. Simple. Don't make it complicated 😌</p>
+    <p>But if you can't, then read this properly.</p>
+    <p>Missing someone is strange, isn't it? It's like everything looks normal on the outside, but something quiet is missing inside.</p>
+    <p>If that's what you feel right now, then maybe this letter is my way of sitting next to you for a moment, even if I'm not physically there.</p>
+    <p>Close your eyes for a second. I'm in the little things you remember: our laughs, our conversations, the way we hold hands, and those quiet seconds where nothing is said but everything feels right.</p>
+    <p>If you're smiling right now, good. That's exactly the point 💙</p>
+    <p>Don't stay too long in missing me though. Be that strong, annoying, sweet boy I know. I'll still be here when your mind comes back to me again.</p>
+    <p>And when you finally see me again, just come closer. No big speech needed. I'll already know.</p>
+  </div>
+  <button onclick="nextPage(5)">Back to letters 💙</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 7 — Open when you need motivation
+════════════════════════════════════════ -->
+<div class="page" id="page7">
+  <h1>📩 Open when you need motivation</h1>
+  <div class="letter-content">
+    <p>Hey you,</p>
+    <p>If you're reading this, it means you needed a little push today. So first thing: breathe. You've survived every hard day so far, and you're not about to stop now.</p>
+    <p>I don't always say it, but I believe in you in a very stubborn way. Like the kind of belief that doesn't care if you're tired, confused, or doubting yourself. I still think you've got it.</p>
+    <p>And if everything feels heavy right now, just remember: you've already handled things you once thought were impossible. This moment is just another one of those, even if it doesn't feel like it yet.</p>
+    <p>And listen… if you ever feel like you just want to give up, don't. Not like this. Think about me. Think about your family. We're not here watching you to see you quit — we're here because we believe in what you can become, even on the days you forget it yourself. And if that still feels too far away, then think about the life you want. The cars you want to drive, the places you want to go, the freedom you're working for, the version of you who doesn't have to stress like this anymore. That life isn't for "some people" — it's for you too.</p>
+    <p>Now be serious for a second. Stop being dramatic for 5 minutes, drink water, and go do the thing you're avoiding. And if nothing works, imagine me next to you saying "you got this" with that look that means I'm not accepting any excuses.</p>
+    <p>Now go. Get up. You've got this 💙</p>
+  </div>
+  <button onclick="nextPage(5)">Back to letters 💙</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 8 — Open when you're sad
+════════════════════════════════════════ -->
+<div class="page" id="page8">
+  <h1>📩 Open when you're sad</h1>
+  <div class="letter-content">
+    <p>Hey butamuss matimix,</p>
+    <p>Come here for a second, even if it's just in your head. I don't know exactly what happened, but I know today feels heavy for you. And I wish I could take that weight off your shoulders, even just for a moment.</p>
+    <p>You don't have to fix everything right now. Just get through this moment. That's enough. And I know your mind is probably being loud right now, making everything feel bigger than it is. But don't believe every thought you think when you're like this. They're not facts. If you need to cry, cry. If you need silence, take it. But don't convince yourself you're alone or not enough. That part isn't true.</p>
+    <p>Because I love you. And I don't say that just in the easy moments. I mean it in the quiet ones, the messy ones, the days where you don't even feel like yourself. I love you in all of them. And even if you feel far from everyone, you're not outside of love or care. I'm still here. Your family is still here. Even if you don't feel it clearly in this moment, you are not alone in this.</p>
+    <p>You don't need to be strong right now. Just don't give up on yourself. That's the only thing I'm asking. This won't stay forever, even if it feels like it will.</p>
+    <p>And if it gets too heavy again, remember this: you've survived every bad day so far. You're not stopping here.</p>
+    <p>You're not alone in this. I'm still here, sending you a big virtual anaqa mutamussa diali. I love you 💙</p>
+  </div>
+  <button onclick="nextPage(5)">Back to letters 💙</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 9 — Ending
+════════════════════════════════════════ -->
+<div class="page" id="page9">
+  <div style="padding-top: 60px;">
+    <p class="eyebrow">the end</p>
+    <h1>You made it through 💙</h1>
+    <p class="subtitle">Thank you for existing, for being you, and for being mine.</p>
+    <p class="ending-note">And if you ever forget how loved you are…<br>come back here 💙</p>
+    <button onclick="restart()">Replay our little story 💙</button>
+  </div>
+</div>
+
+<script>
+  /* ── NAVIGATION ── */
+  function nextPage(num) {
+    document.querySelectorAll('.page').forEach(function(p) {
+      p.classList.remove('active');
+    });
+    var target = document.getElementById('page' + num);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function restart() {
+    nextPage(1);
+  }
+
+  /* ── ENVELOPE ── */
+  function openEnvelope() {
+    var scene = document.getElementById('envScene');
+    if (scene.classList.contains('open')) return;
+    scene.classList.add('open');
+    document.getElementById('envHint').style.display = 'none';
+    setTimeout(function() {
+      document.getElementById('enterBtn').style.display = 'inline-block';
+    }, 950);
+  }
+
+  /* ── PHOTO UPLOAD ── */
+  function loadImg(input, frameId, idx) {
+    var file = input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var frame = document.getElementById(frameId);
+      var ph = frame.querySelector('.gallery-placeholder');
+      var imgEl = document.getElementById('img' + idx);
+      imgEl.src = e.target.result;
+      imgEl.style.display = 'block';
+      if (ph) ph.style.display = 'none';
+      frame.style.border = '1.5px solid rgba(170,130,215,0.7)';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ── FLOATING HEARTS ── */
+  (function spawnHearts() {
+    var hw = document.getElementById('hearts');
+    var chars = ['💙', '·', '˙', '✦', '✧', '⋆'];
+    for (var i = 0; i < 22; i++) {
+      var h = document.createElement('div');
+      h.className = 'fheart';
+      h.textContent = chars[i % chars.length];
+      h.style.left = (Math.random() * 100) + '%';
+      h.style.fontSize = (0.55 + Math.random() * 0.85) + 'rem';
+      h.style.color = 'rgba(160,120,210,0.4)';
+      h.style.animationDuration = (9 + Math.random() * 14) + 's';
+      h.style.animationDelay = (Math.random() * 16) + 's';
+      hw.appendChild(h);
+    }
+  })();
+
+  /* ── BACKGROUND BLOBS ── */
+  (function spawnBlobs() {
+    var bc = document.getElementById('blobs');
+    var colors = [
+      'rgba(200,170,240,0.18)',
+      'rgba(180,210,250,0.15)',
+      'rgba(240,190,220,0.16)',
+      'rgba(200,230,210,0.12)',
+    ];
+    for (var j = 0; j < 5; j++) {
+      var d = document.createElement('div');
+      d.className = 'blob';
+      var size = 200 + Math.random() * 260;
+      d.style.cssText = [
+        'width:' + size + 'px',
+        'height:' + size + 'px',
+        'left:' + (Math.random() * 90) + '%',
+        'top:' + (Math.random() * 90) + '%',
+        'background:' + colors[j % colors.length],
+        'animation-duration:' + (10 + Math.random() * 10) + 's',
+        'animation-delay:' + (Math.random() * 5) + 's',
+      ].join(';');
+      bc.appendChild(d);
+    }
+  })();
+</script>
+</body>
+</html>
